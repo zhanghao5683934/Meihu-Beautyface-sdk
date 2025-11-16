@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Usage - Meihu Beauty Filter</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #1a1a1a;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      text-align: center;
+    }
+    #container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    canvas {
+      width: 100%;
+      max-width: 800px;
+      border: 2px solid #4CAF50;
+      display: block;
+      margin: 20px auto;
+    }
+    .controls {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .control-group {
+      margin: 15px 0;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    input[type="range"] {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h1>Meihu Beauty Filter - Basic Example</h1>
+
+    <div id="camera-container"></div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Skin Smoothing: <span id="smoothing-value">50%</span></label>
+        <input type="range" id="smoothing" min="0" max="100" value="50">
+      </div>
+
+      <div class="control-group">
+        <label>Brightness: <span id="brightness-value">10%</span></label>
+        <input type="range" id="brightness" min="0" max="50" value="10">
+      </div>
+
+      <div class="control-group">
+        <label>Thin Face: <span id="thinface-value">0%</span></label>
+        <input type="range" id="thinface" min="0" max="100" value="0">
+      </div>
+
+      <div class="control-group">
+        <label>Big Eyes: <span id="bigeyes-value">0%</span></label>
+        <input type="range" id="bigeyes" min="0" max="100" value="0">
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { BeautyCamera } from '../src/core/BeautyCamera.js';
+
+    let camera = null;
+
+    async function init() {
+      try {
+        // Create camera instance
+        camera = new BeautyCamera({
+          width: 1280,
+          height: 720,
+          facingMode: 'user',
+          enableFaceDetection: true
+        });
+
+        // Initialize
+        await camera.init();
+        await camera.startCamera();
+
+        // Add canvas to page
+        const canvas = camera.getCanvas();
+        document.getElementById('camera-container').appendChild(canvas);
+
+        // Set initial values
+        camera.setSkinSmoothing(0.5);
+        camera.setBrightness(0.1);
+
+        // Start rendering
+        camera.start();
+
+        // Setup controls
+        setupControls();
+
+        console.log('Camera initialized successfully');
+      } catch (error) {
+        console.error('Initialization error:', error);
+        alert('Failed to initialize camera: ' + error.message);
+      }
+    }
+
+    function setupControls() {
+      // Skin smoothing
+      const smoothingSlider = document.getElementById('smoothing');
+      const smoothingValue = document.getElementById('smoothing-value');
+      smoothingSlider.addEventListener('input', (e) => {
+        const value = e.target.value / 100;
+        camera.setSkinSmoothing(value);
+        smoothingValue.textContent = e.target.value + '%';
+      });
+
+      // Brightness
+      const brightnessSlider = document.getElementById('brightness');
+      const brightnessValue = document.getElementById('brightness-value');
+      brightnessSlider.addEventListener('input', (e) => {
+        const value = e.target.value / 100;
+        camera.setBrightness(value);
+        brightnessValue.textContent = e.target.value + '%';
+      });
+
+      // Thin face
+      const thinfaceSlider = document.getElementById('thinface');
+      const thinfaceValue = document.getElementById('thinface-value');
+      thinfaceSlider.addEventListener('input', (e) => {
+        const value = e.target.value / 100;
+        camera.setThinFace(value);
+        thinfaceValue.textContent = e.target.value + '%';
+      });
+
+      // Big eyes
+      const bigeyesSlider = document.getElementById('bigeyes');
+      const bigeyesValue = document.getElementById('bigeyes-value');
+      bigeyesSlider.addEventListener('input', (e) => {
+        const value = e.target.value / 100;
+        camera.setBigEyes(value);
+        bigeyesValue.textContent = e.target.value + '%';
+      });
+    }
+
+    // Initialize on page load
+    init();
+
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', () => {
+      if (camera) {
+        camera.destroy();
+      }
+    });
+  </script>
+</body>
+</html>

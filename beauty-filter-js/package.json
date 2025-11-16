@@ -1,0 +1,37 @@
+{
+  "name": "meihu-beauty-filter-js",
+  "version": "1.0.0",
+  "description": "JavaScript/WebGL port of Meihu Beauty Filter SDK - Real-time beauty filters with face detection",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext .js,.jsx"
+  },
+  "keywords": [
+    "beauty-filter",
+    "face-detection",
+    "webgl",
+    "video-processing",
+    "real-time",
+    "computer-vision"
+  ],
+  "author": "Meihu SDK",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@mediapipe/face_mesh": "^0.4.1633559619",
+    "@tensorflow-models/face-landmarks-detection": "^1.0.2",
+    "@tensorflow/tfjs-backend-webgl": "^4.13.0",
+    "@tensorflow/tfjs-core": "^4.13.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "eslint": "^8.54.0",
+    "eslint-plugin-react": "^7.33.2",
+    "vite": "^5.0.0"
+  }
+}
